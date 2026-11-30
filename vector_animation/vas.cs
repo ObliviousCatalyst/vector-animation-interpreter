@@ -1,7 +1,7 @@
 //using System.Runtime.InteropServices.JavaScript;
-using vector_animation.utils;
+using VectorAnimation.utils;
 
-namespace vector_animation;
+namespace VectorAnimation;
 
 public static class VAS {
 	public static class Lexer {

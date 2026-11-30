@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 
-namespace vector_animation;
+namespace VectorAnimation;
 
 public static partial class JSInterop {
 	// public enum CanvasMode {

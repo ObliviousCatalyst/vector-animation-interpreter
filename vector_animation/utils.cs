@@ -1,4 +1,4 @@
-namespace vector_animation.utils;
+namespace VectorAnimation.utils;
 
 public class SwitchBlock <keyType> where keyType : notnull {
 	public Dictionary<keyType, Action> functions = [];

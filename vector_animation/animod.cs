@@ -1,8 +1,8 @@
-using vector_animation.utils;
+using VectorAnimation.utils;
 // using vector_animation.FlexibleVectors;
 // using System.Reflection;
 
-namespace vector_animation;
+namespace VectorAnimation;
 
 public static class GlobalAnimations {
 	private static DynamicArray<AnimationModule> animations = new();
@@ -18,10 +18,10 @@ public static class GlobalAnimations {
 public class AnimationModule {
 	public static readonly Dictionary<string,Type> functionTypes = [];
 	
-	public class AnimodMethods {
+	public class Methods {
 		public static class Util {
 			public static Type GetActionType (string name) {
-				return (typeof(AnimodMethods).GetField(name)?.FieldType) ?? typeof(Action);
+				return (typeof(Methods).GetField(name)?.FieldType) ?? typeof(Action);
 			}
 		}
 
@@ -33,12 +33,12 @@ public class AnimationModule {
 
 	public Action<float[]> DrawPoly;
 
-	public AnimationModule (uint framerate, AnimodMethods methods) {
+	public AnimationModule (uint framerate, Methods methods) {
 		frameRate = framerate;
 		DrawPoly = methods.DrawPoly;
 	}
 
-	public AnimationModule (AnimodMethods methods): this(60, methods) {}
+	public AnimationModule (Methods methods): this(60, methods) {}
 		
 	public AnimationModule (): this(new()) {}
 

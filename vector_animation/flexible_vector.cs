@@ -1,4 +1,4 @@
-﻿namespace vector_animation.FlexibleVectors;
+﻿namespace VectorAnimation.FlexibleVectors;
 
 public class FlexVector {
 	private object[] raw;
