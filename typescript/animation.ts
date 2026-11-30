@@ -1,59 +1,53 @@
-export class Animation {
-	static modes = Object.freeze({
-		// these numbers do not matter whatsoever
-		// we're essentially just fudging an enum so in theory they can be anything
-		canvas2d: 69,
-		webgpu: 420,
-	})
+enum Modes {
+	canvas2d,
+	webgpu,
+}
 
-	static modesarr = Object.freeze([CanvasContext.modes.canvas2d, CanvasContext.modes.webgpu])
+export class Animation {
+	static readonly Modes: typeof Modes = Modes
+
+	// static modesarr = Object.freeze([CanvasContext.modes.canvas2d, CanvasContext.modes.webgpu])
 	
-	#mode = null
+	#mode: Modes
 
 	get mode () {
-		if (this.#mode === CanvasContext.modes.webgpu) return "webgpu"
-		return "canvas2d"
+		return this.#mode
+	}
+
+	get modeName () {
+		return Modes[this.#mode]
 	}
 
 	/** @type {HTMLCanvasElement} */
-	#canvas = null
+	#canvas: HTMLCanvasElement
 
 	/** @type {HTMLCanvasElement} */
-	get canvas () {
+	get canvas (): HTMLCanvasElement {
 		return this.#canvas
-	}
-
-	set canvas (param) {
-		if (this.#canvas === null && param instanceof HTMLCanvasElement) {
-			this.canvas = param
-		}
 	}	
 	
-	canvas2d = null
-	webgpu = null
+	#canvas2d?: CanvasRenderingContext2D
+	#webgpu?: RenderingContext
 
-	setMode (mode) {
-		if (this.#mode === null) {
-			console.error("render mode has already been set and we don't know how to change it after initialization")
-			return
-		}
-		if (CanvasContext.modesarr.includes(mode)) {
-			this.#mode = mode
-			switch (this.#mode) {
-				case CanvasContext.modes.canvas2d: 
-					this.canvas2d = this.#canvas.getContext("2d")
-				break
+	get canvas2d (): CanvasRenderingContext2D | undefined {
+		return this.#canvas2d
+	}
 
-				case CanvasContext.modes.webgpu:
-					this.webgpu = this.canvas.getContext("webgpu")
-				break
-			}
-			return
+	get webgpu (): RenderingContext | undefined {
+		return this.#webgpu
+	}
+
+	constructor (canvas: HTMLCanvasElement, mode: Modes) {
+		this.#canvas = canvas
+		this.#mode = mode
+		switch (mode) {
+			case Modes.canvas2d:
+				this.#canvas2d = this.#canvas.getContext("2d") ?? undefined
+			break
+
+			case Modes.webgpu: 
+				this.#webgpu = this.#canvas.getContext("webgpu") ?? undefined
+			break
 		}
-		if (CanvasContext.modes[mode]) { 
-			this.#mode= CanvasContext.modes[mode]
-			return
-		}
-		console.error(`you can't set VA render mode to "${mode}" dumbass`)
 	}
 }
