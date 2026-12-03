@@ -18,10 +18,8 @@ export class Animation {
 		return Modes[this.#mode]
 	}
 
-	/** @type {HTMLCanvasElement} */
 	#canvas: HTMLCanvasElement
 
-	/** @type {HTMLCanvasElement} */
 	get canvas (): HTMLCanvasElement {
 		return this.#canvas
 	}	
