@@ -43,3 +43,74 @@ export enum Instruction {
 	break,
 }
 
+export class ComplexInstruction {
+	instructionType : Instruction[] = []
+}
+
+export class DrawInstruction extends ComplexInstruction {
+	color : Color
+	constructor (color: Color) {
+		super()
+		this.instructionType[0] = Instruction.draw
+		this.color = color
+	}
+}
+
+export class PolyPath extends DrawInstruction {
+	vertices : Coordinate[]
+	constructor (color: Color, vertices: Coordinate[]) {
+		super(color)
+		this.vertices = vertices
+	}
+
+	toPolarPath (): PolarPath {
+		let pols : PolarCoordinate[] = []
+		for (let vertex of this.vertices) {
+			pols.push(rectToPolar(vertex))
+		}
+		return new PolarPath(this.color, pols)
+	}
+}
+
+export class PolarPath extends DrawInstruction {
+	vertices : PolarCoordinate[]
+	constructor (color: Color, vertices: PolarCoordinate[]) {
+		super(color)
+		this.vertices = vertices
+	}
+
+	toPolyPath (): PolyPath {
+		let rects : Coordinate[] = []
+		for (let vertex of this.vertices) {
+			rects.push(polarToRect(vertex))
+		}
+		return new PolyPath(this.color, rects)
+	}
+}
+
+export class SimplePoly extends DrawInstruction {
+	vertCount : number
+	radius : number
+	rotation: number
+	
+	constructor (vert: number, rad: number, rot: number , color: Color) {
+		super(color)
+		this.vertCount = vert
+		this.radius = rad
+		this. rotation = rot
+	}
+
+	generatePolarPath (): PolarPath {
+		let tempTheta = this.rotation
+		let interval = 360 / this.vertCount
+		let pol : PolarCoordinate[] = []
+		for (let pt = 0; pt < this.vertCount; pt++) {
+			pol.push({
+				radius: this.radius,
+				theta: tempTheta,
+			})
+			tempTheta += interval
+		}
+		return new PolarPath(this.color, pol)
+	}
+}
