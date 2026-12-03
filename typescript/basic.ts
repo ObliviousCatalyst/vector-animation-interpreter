@@ -54,8 +54,8 @@ export class ComplexInstruction {
 
 export class DrawInstruction extends ComplexInstruction {
 	color : Color
-	constructor (color: Color) {
-		super()
+	constructor (color: Color, name?: string) {
+		super(name)
 		this.instructionType[0] = Instruction.draw
 		this.color = color
 	}
@@ -63,8 +63,8 @@ export class DrawInstruction extends ComplexInstruction {
 
 export class PolyPath extends DrawInstruction {
 	vertices : Coordinate[]
-	constructor (color: Color, vertices: Coordinate[]) {
-		super(color)
+	constructor (color: Color, vertices: Coordinate[], name?: string) {
+		super(color, name)
 		this.vertices = vertices
 	}
 
@@ -79,8 +79,8 @@ export class PolyPath extends DrawInstruction {
 
 export class PolarPath extends DrawInstruction {
 	vertices : PolarCoordinate[]
-	constructor (color: Color, vertices: PolarCoordinate[]) {
-		super(color)
+	constructor (color: Color, vertices: PolarCoordinate[], name?: string) {
+		super(color, name)
 		this.vertices = vertices
 	}
 
@@ -98,8 +98,8 @@ export class SimplePoly extends DrawInstruction {
 	radius : number
 	rotation: number
 	
-	constructor (vert: number, rad: number, rot: number , color: Color) {
-		super(color)
+	constructor (vert: number, rad: number, rot: number , color: Color, name?: string) {
+		super(color, name)
 		this.vertCount = vert
 		this.radius = rad
 		this. rotation = rot
