@@ -1,3 +1,6 @@
+import type { Action, VoidAction, AsyncAction, AsyncVoid, Nullable } from "./typedefs.js"
+import { fallbackVoid } from "./constants.js"
+
 enum Modes {
 	canvas2d,
 	webgpu,
