@@ -44,7 +44,12 @@ export enum Instruction {
 }
 
 export class ComplexInstruction {
+	name? : string
 	instructionType : Instruction[] = []
+
+	constructor (name?: string) {
+		this.name = name
+	}
 }
 
 export class DrawInstruction extends ComplexInstruction {
