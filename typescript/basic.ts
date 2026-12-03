@@ -52,6 +52,13 @@ export class ComplexInstruction {
 	}
 }
 
+export class DefineInstruction extends ComplexInstruction {
+	constructor (name?: string) {
+		super(name)
+		this.instructionType[0] = Instruction.define
+	}
+}
+
 export class DrawInstruction extends ComplexInstruction {
 	color : Color
 	constructor (color: Color, name?: string) {
