@@ -38,17 +38,49 @@ export class Animation {
 		return this.#webgpu
 	}
 
+	#drawPoly: Nullable<VoidAction<number[]>> = null
+	#pause: Nullable<VoidAction> =  null
+	#play: Nullable<VoidAction> = null
+
+	get drawPoly () {
+		return this.#drawPoly ?? fallbackVoid
+	}
+
+	get pause () {
+		return this.#pause ?? fallbackVoid
+	}
+
+	get play () {
+		return this.#play ?? fallbackVoid
+	}
+
+	#globalTime: number = 0
+
+	get globalTime () {
+		return this.#globalTime
+	}
+
+	setTime () {
+
+	}
+
 	constructor (canvas: HTMLCanvasElement, mode: Modes) {
 		this.#canvas = canvas
 		this.#mode = mode
+		this.#drawPoly = (floats: number[]) => {}
 		switch (mode) {
 			case Modes.canvas2d:
-				this.#canvas2d = this.#canvas.getContext("2d") ?? undefined
+				this.#canvas2d = this.#canvas.getContext("2d")!
+				this.#drawPoly = (floats: number[]) => {
+					
+				}
+				
 			break
 
 			case Modes.webgpu: 
-				this.#webgpu = this.#canvas.getContext("webgpu") ?? undefined
+				this.#webgpu = this.#canvas.getContext("webgpu")!
 			break
+				
 		}
 	}
 }
