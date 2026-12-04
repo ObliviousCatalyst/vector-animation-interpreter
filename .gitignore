@@ -486,3 +486,4 @@ node_modules/
 salvage/
 typescript/wasm/
 VectorAnimWASM/wwwroot/
+build/
