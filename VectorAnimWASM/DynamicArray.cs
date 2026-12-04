@@ -1,3 +1,5 @@
+namespace VectorAnimation;
+
 public class DynamicArray <mainType> {
 	public int length {
 		get {
