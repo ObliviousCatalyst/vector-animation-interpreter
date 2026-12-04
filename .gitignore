@@ -484,3 +484,5 @@ $RECYCLE.BIN/
 .vscode/
 node_modules/
 salvage/
+typescript/wasm/
+VectorAnimWASM/wwwroot/
