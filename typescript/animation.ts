@@ -1,26 +1,30 @@
 import type { Action, VoidAction, AsyncAction, AsyncVoid, Nullable } from "./typedefs.js"
+
 import { fallbackVoid } from "./constants.js"
+import { Timeline } from "./timeline.js"
 
 enum Modes {
 	canvas2d,
 	webgpu,
 }
 
-export class Animation {
+export class Animation extends HTMLElement {
 	static readonly Modes: typeof Modes = Modes
 
-	// static modesarr = Object.freeze([CanvasContext.modes.canvas2d, CanvasContext.modes.webgpu])
+	src: Nullable<string>
+
+	retrieval: string = "std-fetch"
+
+	#renderMode: Modes
+
+	get renderMode () {
+		return this.#renderMode
+	}
+
+	get renderModeName () {
+		return Modes[this.#renderMode]
+	}
 	
-	#mode: Modes
-
-	get mode () {
-		return this.#mode
-	}
-
-	get modeName () {
-		return Modes[this.#mode]
-	}
-
 	#canvas: HTMLCanvasElement
 
 	get canvas (): HTMLCanvasElement {
@@ -54,25 +58,22 @@ export class Animation {
 		return this.#play ?? fallbackVoid
 	}
 
-	#globalTime: number = 0
+	#mainTimeline : Nullable<Timeline> = null
 
-	get globalTime () {
-		return this.#globalTime
-	}
+	constructor () {
+		super()
+		this.src = this.getAttribute("src")
+		let modeKey = this.getAttribute("render") ?? "canvas2d"
+		this.#renderMode = Modes[modeKey as keyof typeof Modes]
+		
+		this.#canvas = document.createElement("canvas")
+		this.appendChild(this.#canvas)
 
-	setTime () {
-
-	}
-
-	constructor (canvas: HTMLCanvasElement, mode: Modes) {
-		this.#canvas = canvas
-		this.#mode = mode
-		this.#drawPoly = (floats: number[]) => {}
-		switch (mode) {
+		switch (this.#renderMode) {
 			case Modes.canvas2d:
 				this.#canvas2d = this.#canvas.getContext("2d")!
-				this.#drawPoly = (floats: number[]) => {
-					
+				this.#drawPoly = (floats: number[] = []) => {
+
 				}
 				
 			break
