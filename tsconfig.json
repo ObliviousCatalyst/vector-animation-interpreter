@@ -6,6 +6,6 @@
 		"removeComments": true,
 		"noImplicitAny": true
 	},
-	"include": ["./typescript"],
+	"include": ["./typescript", "./typescript/wasm"],
 	"exclude": ["./build"]
 }
