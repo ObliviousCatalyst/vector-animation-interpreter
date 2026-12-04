@@ -485,6 +485,5 @@ $RECYCLE.BIN/
 node_modules/
 salvage/
 typescript/wasm/
-typescript/assets/
 VectorAnimWASM/wwwroot/
 build/
