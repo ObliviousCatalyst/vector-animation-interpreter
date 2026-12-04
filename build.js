@@ -21,17 +21,19 @@ if (args.values.dotnetStage) {
 
 Object.freeze(args)
 
+const deadFunc = new Function("")
+
 if (args.values.dotnet) {
 	console.log("compiling dotnet project")
 	child.execSync("dotnet clean VectorAnimWASM")
-	child.execSync("dotnet publish VectorAnimWASM")
+	child.execSync("dotnet publish VectorAnimWASM", { stdio: "inherit" })
 }
 
 if (args.values.dotnetStage) {
 	console.log("staging dotnet assets")
 	let pathname = "./VectorAnimWASM/bin/Release/net11.0/publish/wwwroot/_framework/"
 	let dir = fs.readdirSync(pathname)
-	fs.mkdir("./typescript/wasm/", new Function(""))
+	fs.mkdir("./typescript/wasm/", deadFunc)
 	for (let filename of dir) {
 		fs.copyFile(pathname + filename, `./typescript/wasm/${filename}`, () => console.log(`copied: ${filename}`))
 	}
@@ -45,4 +47,13 @@ if (args.values.dotnetStage) {
 if (args.values.typescript) {
 	console.log("compiling typescript")
 	await child.execSync("npx tsc")
+	let srcPath = "./typescript/wasm/"
+	let binPath = "./build/wasm/"
+	for (let filename of fs.readdirSync(srcPath)) {
+		let filepath = srcPath + filename
+		let parsedPath = path.parse(filepath)
+		if (parsedPath.ext !== ".js" && parsedPath.ext !== ".ts") {
+			fs.copyFile(filepath, binPath + filename, deadFunc)
+		}
+	}
 }
