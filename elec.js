@@ -42,5 +42,5 @@ server.listen(8000)
 
 app.on("ready", () => {
 	const window = new BrowserWindow()
-	window.loadURL("http://127.0.0.1:8000/main.html")
+	window.loadURL("http://127.0.0.1:8000/test/page.html")
 })
