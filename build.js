@@ -44,11 +44,7 @@ if (args.values.dotnetStage) {
 	}
 }
 
-if (args.values.typescript) {
-	console.log("compiling typescript")
-	await child.execSync("npx tsc")
-	let srcPath = "./typescript/wasm/"
-	let binPath = "./build/wasm/"
+function copyAssets (srcPath, binPath) {
 	for (let filename of fs.readdirSync(srcPath)) {
 		let filepath = srcPath + filename
 		let parsedPath = path.parse(filepath)
@@ -56,4 +52,12 @@ if (args.values.typescript) {
 			fs.copyFile(filepath, binPath + filename, deadFunc)
 		}
 	}
+}
+
+if (args.values.typescript) {
+	console.log("compiling typescript")
+	await child.execSync("npx tsc", { stdio: "inherit" })
+	copyAssets("./typescript/wasm/", "./build/wasm/")
+	fs.mkdirSync("./build/assets/")
+	copyAssets("./typescript/assets/", "./build/assets/")
 }
