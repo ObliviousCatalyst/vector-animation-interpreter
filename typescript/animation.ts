@@ -34,7 +34,7 @@ export class VectorAnimation extends HTMLElement {
 	#canvas2d: Nullable<CanvasRenderingContext2D> = null
 	#webgpu: Nullable<RenderingContext> = null
 
-	get canvas2d (): CanvasRenderingContext2D | undefined {
+	get canvas2d (): CanvasRenderingContext2D | null {
 		return this.#canvas2d
 	}
 
