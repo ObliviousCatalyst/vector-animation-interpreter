@@ -1,4 +1,5 @@
 import type { Action, VoidAction, AsyncAction, AsyncVoid, Nullable } from "./typedefs.js"
+import type { Coordinate } from "./basic.js"
 
 import { fallbackVoid } from "./constants.js"
 import { Timeline } from "./timeline.js"
@@ -42,7 +43,7 @@ export class VectorAnimation extends HTMLElement {
 		return this.#webgpu
 	}
 
-	#drawPoly: Nullable<VoidAction<number[]>> = null
+	#drawPoly: Nullable<VoidAction<Coordinate[]>> = null
 	#pause: Nullable<VoidAction> =  null
 	#play: Nullable<VoidAction> = null
 
@@ -72,8 +73,18 @@ export class VectorAnimation extends HTMLElement {
 		switch (this.#renderMode) {
 			case Modes.canvas2d:
 				this.#canvas2d = this.#canvas.getContext("2d")!
-				this.#drawPoly = (floats: number[] = []) => {
-
+				if (!this.#canvas2d) {
+					throw new Error("canvas2d context could not be reached\nthe hell browser are you using!?")
+				}
+				this.#drawPoly = (coords: Coordinate[] = []) => {
+					const canvas2d = this.#canvas2d!
+					canvas2d.beginPath()
+					for (let coord of coords) {
+						this.#canvas2d?.lineTo(coord.x, coord.y)
+					}
+					canvas2d.closePath()
+					canvas2d.fillStyle = "black"
+					canvas2d.fill()
 				}
 				
 			break
