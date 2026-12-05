@@ -8,7 +8,7 @@ enum Modes {
 	webgpu,
 }
 
-export class Animation extends HTMLElement {
+export class VectorAnimation extends HTMLElement {
 	static readonly Modes: typeof Modes = Modes
 
 	src: Nullable<string>
