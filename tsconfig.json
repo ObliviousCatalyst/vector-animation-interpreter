@@ -4,7 +4,8 @@
 		"outDir": "./build",
 		"rootDir": "./typescript",
 		"removeComments": true,
-		"noImplicitAny": true
+		"noImplicitAny": true,
+		"declaration": true
 	},
 	"include": ["./typescript", "./typescript/wasm"],
 	"exclude": ["./build"]
