@@ -8,10 +8,11 @@ let args = parseArgs({
 	allowNegative: true,
 	tokens: true,
 	options: {
-		dotnet: { type: "boolean" , default: false, short: 'd', multiple: false },
-		typescript: { type: "boolean", default: false, short: 't', multiple: false },
-		postPackage: { type: "boolean", default: false, short: 'p', multiple: false },
-		dotnetStage: { type: "boolean", default: false, short: 's', multiple: false },
+		dotnet      : { type: "boolean", default: false, short: 'd', multiple: false },
+		typescript  : { type: "boolean", default: false, short: 't', multiple: false },
+		postPackage : { type: "boolean", default: false, short: 'p', multiple: false },
+		dotnetStage : { type: "boolean", default: false, short: 's', multiple: false },
+		clean       : { type: "boolean", default: false, short: 'c', multiple: false },
 	}
 })
 
@@ -25,6 +26,11 @@ const deadFunc = new Function("")
 
 if (args.values.dotnet) {
 	console.log("compiling dotnet project")
+	if (args.values.clean) {
+		child.execSync("dotnet clean")
+		child.execSync("dotnet restore")
+		child.execSync("dotnet workload restore")
+	}
 	child.execSync("dotnet clean VectorAnimWASM")
 	child.execSync("dotnet publish VectorAnimWASM", { stdio: "inherit" })
 }
