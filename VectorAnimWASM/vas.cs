@@ -4,11 +4,11 @@ public static class VAS {
 	public static class Lexer {
 		public static class SpecialChars {
 			public static readonly char[] 
-			whitespace = [' ','\t','\n'],
-			separators = [',','.',':',';','|'],
-			initiators = ['!','@','#','$'],
-			operators = ['%','&','+','-','*','/','\\','~'],
-			delimiters = ['(',')','[',']','{','}','\"','\'','>','<'];
+			whitespace = [' ', '\t', '\n'                                    ],
+			separators = [',', '.' , ':', ';', '|'                           ],
+			initiators = ['!', '@' , '#', '$', '~'                           ],
+			operators  = ['%', '&' , '+', '-', '*', '/', '\\'                ],
+			delimiters = ['(', ')' , '[', ']', '{', '}', '\"', '\'', '>', '<'];
 			
 			public static bool CheckInGroup (char input, char[] group) {
 				bool result = false;
