@@ -114,25 +114,39 @@ public static class VAS {
 
 		public static DynamicArray<IToken> Tokenize (string file) {
 			DynamicArray<IToken> tokens = [];
-			int pt = 0;
-
 			ContextTracker context = new();
+			int filePointer = 0;
+			string tagCache = "";
+			string stringCache = "";
 
-			string charCache = "";
+			void clearCaches () {
+				tagCache = "";
+				stringCache = "";
+			}
 
-			void checkDefHead (char c) {
-				switch (c) {
+			char getCurrentChar () {
+				return file[filePointer];
+			}
+
+			#pragma warning disable CS8321 // Local function is declared but never used
+			char getChar (int offset) {
+				return file[filePointer + offset];
+			}
+			#pragma warning restore CS8321 // Local function is declared but never used
+
+			void checkDefHead () {
+				switch (getCurrentChar()) {
 					case '!':
 						throw PlannedFeature("!(modifier)");
 
 					case '@':
-						context.scope = ContextTracker.ContextScope.propInter;
-						context.general.Push(ContextTracker.ContextGeneral.resourceHead);
+						context.scope = ContextTracker.ContextScope.propTag;
+						context.general.Push(ContextTracker.ContextGeneral.resourceDef);
 					break;
 
 					case '#': 
-						context.scope = ContextTracker.ContextScope.propInter;
-						context.general.Push(ContextTracker.ContextGeneral.instructionHead);
+						context.scope = ContextTracker.ContextScope.propTag;
+						context.general.Push(ContextTracker.ContextGeneral.instructionDef);
 					break;
 
 					case '$':
@@ -140,19 +154,84 @@ public static class VAS {
 					
 					case '~':
 						throw PlannedFeature("~");
+
+					case '}':
+						tokens.Push(new Token<int> {
+							type = TokenType.closeScope,
+						});
+						context.general.Pop();
+					break;
 				}
+			}
+
+			void prepareHeadTag () {
+				if (SpecialChars.IsSpecial(getCurrentChar())) {
+					context.scope = ContextTracker.ContextScope.propInter;
+					return;
+				}
+				tagCache += getCurrentChar();
+				filePointer++;
+			}
+
+			void prepareDefHead () {
+				switch (getCurrentChar()) {
+					case '\"':
+						filePointer++;
+						while (getCurrentChar() != '\"') {
+							stringCache += getCurrentChar();
+							filePointer++;
+						}
+					break;
+
+					case '>':
+						filePointer++;
+						if (getCurrentChar() == '>') {
+							writeDefHead();
+							context.scope = ContextTracker.ContextScope.property;
+						}
+					break;
+
+					case '{':
+						tokens.Push(new Token<int> {
+							type = TokenType.openScope,
+						});
+						context.scope = ContextTracker.ContextScope.standard;
+					break;
+				}
+				filePointer++;
+			}
+
+			void writeDefHead () {
+				TokenType tType = context.general.GetLastItem() switch {
+					ContextTracker.ContextGeneral.resourceDef => TokenType.defResource,
+					ContextTracker.ContextGeneral.instructionDef => TokenType.defDraw,
+					_ => TokenType.undefined,
+				};
+				tokens.Push(new Token<string> {
+					type = tType,
+					tag = tagCache,
+					value = stringCache,
+				});
+				clearCaches();
 			}
 			
-			while (pt < file.Length) {
-				char currentChar = file[pt];
+			void mainSwitch () {
 				switch (context.scope) {
 					case ContextTracker.ContextScope.standard:
-						checkDefHead(currentChar); 
+						checkDefHead(); 
 					break;
-					
-					
+
+					case ContextTracker.ContextScope.propTag:
+						prepareHeadTag();
+					break;
+
+					case ContextTracker.ContextScope.propInter:
+						prepareDefHead();
+					break;
 				}
 			}
+					
+			while (filePointer < file.Length) mainSwitch();
 			
 			return tokens;
 		}
