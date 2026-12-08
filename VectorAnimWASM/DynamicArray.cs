@@ -1,6 +1,8 @@
+using System.Collections;
+
 namespace VectorAnimation;
 
-public class DynamicArray <mainType> {
+public class DynamicArray <MainType> : IEnumerable<MainType> {
 	public int length {
 		get {
 			return internalArray.Length;
@@ -10,23 +12,23 @@ public class DynamicArray <mainType> {
 	public bool
 	fixedSize = false,
 	oobAsNull = false;
-	protected mainType?[] internalArray;
+	protected MainType?[] internalArray;
 
 	public DynamicArray () {
 		internalArray = [];
 	}
 
-	public DynamicArray (params mainType?[] initialArray) {
+	public DynamicArray (params MainType?[] initialArray) {
 		internalArray = initialArray;
 	}
 
-	public DynamicArray (mainType?[] initialArray, bool isFixed, bool returnOobAsNull) {
+	public DynamicArray (MainType?[] initialArray, bool isFixed, bool returnOobAsNull) {
 		internalArray = initialArray;
 		fixedSize = isFixed; 
 		oobAsNull = returnOobAsNull;
 	}
 
-	public mainType? this[int index] {
+	public MainType? this[int index] {
 		get {
 			if (oobAsNull && index >= internalArray.Length) {
 				return default;
@@ -61,40 +63,61 @@ public class DynamicArray <mainType> {
 		return GetLastOpenIndex() - 1;
 	}
 
-	public mainType? GetLastItem () {
+	public MainType? GetLastItem () {
 		return this[GetLastFilledIndex()];
 	}
 
-	public void Push (mainType? item) {
+	public void Push (MainType? item) {
 		int last = GetLastOpenIndex();
 		if (last == internalArray.Length) {
 			Extend();
 		}
 		internalArray[last] = item;
 	}
+	
+	/// <summary>
+	/// an Alias for the Push method
+	/// it's only here so that the class can implement IEnumerable
+	/// </summary>
+	/// <seealso cref="Push"/>
+	public void Add (MainType? item) => Push(item);
 
-	public mainType? Pop () {
+	public MainType? Pop () {
 		int last = GetLastOpenIndex();
-		mainType? temp = internalArray[last];
+		MainType? temp = internalArray[last];
 		internalArray[last] = default;
 		return temp;
 	}
 
-	public mainType?[] ExtractNullableStructArray () {
-		return (mainType?[]) internalArray.Clone();
+	/// <summary>
+	/// returns a copy of the internal struct array
+	/// </summary>
+	public MainType?[] ToArray () {
+		return (MainType?[]) internalArray.Clone();
 	}
 
-	public mainType[] ExtractStructArray () {
-		mainType[] arr = [];
+	public MainType[] ToNonNullArray () {
+		MainType[] arr = [];
 		Array.Resize(ref arr, internalArray.Length);
-		for (int pt = 0; pt < internalArray.Length; pt++) {
-			if (internalArray[pt] == null) {
-				arr[pt] = default!;
-			}
-			else {
-				arr[pt] = internalArray[pt]!;
+		foreach (MainType? item in internalArray) {
+			if (item != null) {
+				arr = [.. arr, item];
 			}
 		}
 		return arr;
+	}
+
+	#pragma warning disable CS8616 // Nullability of reference types in return type doesn't match implemented member.
+	IEnumerator<MainType?> IEnumerable<MainType>.GetEnumerator () {
+		foreach (MainType? item in internalArray) {
+			
+			yield return item;
+			
+		}
+	}
+	#pragma warning restore CS8616 // Nullability of reference types in return type doesn't match implemented member.
+
+	IEnumerator IEnumerable.GetEnumerator () {
+		return ((IEnumerable<MainType>)this).GetEnumerator();
 	}
 }
