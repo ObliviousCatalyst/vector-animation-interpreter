@@ -45,19 +45,18 @@ public static class VAS {
 			}
 		} 
 		
-		public static class ContextTracker {
+		public class ContextTracker {
 			public enum ContextGeneral {
 				topLevel,
 
-				UResourceDef,
-				ResourceDefGeneric,
-				ResourceDefVector,
+				resourceHead,
+				resourceDef,
 
-				UInstructionDef,
+				instructionHead,
+				instructionDef,
 			}
 
 			public enum ContextScope {
-				//topLevel,
 				standard,
 				property,
 				propInter,
@@ -65,72 +64,100 @@ public static class VAS {
 				nameString,
 				stdString,
 
-				typelessList,
+				collection,
 			}
 
-			public static DynamicArray<ContextGeneral> general = new(ContextGeneral.topLevel);
-			public static ContextScope scope = ContextScope.standard;
+			public DynamicArray<ContextGeneral> general = [ContextGeneral.topLevel];
+			public ContextScope scope = ContextScope.standard;
+
+			public void Reset () {
+				general = [ContextGeneral.topLevel];
+				scope = ContextScope.standard;
+			}
+		}
+
+		public enum TokenType {
+			defResource,
+			defDraw,
+
+			value,
+
+			openCollection,
+			closeCollection,
+
+			openScope,
+			closeScope,
+		}
+
+		public enum ResourceDefType {
+
+		}
+
+		public enum DrawDefType {
+
+		}
+
+		public interface IToken {
+			public TokenType type { get; init; }
+			public string? name { get; init; }
+		}
+
+		public struct Token <ValueType> : IToken {
+			public TokenType type { get; init; }
+			public string? name { get; init; }
+			public ValueType? value { get; init; }
 		}
 
 		public static NotImplementedException PlannedFeature (string feature) {
 			return new NotImplementedException($"the \"{feature}\" token is reserved for potential features that have not been implemented yet");
 		}
 
-		//[JSExport]
-		public static DynamicArray<string> Tokenize (string file) {
-			string iToken = "";
-			DynamicArray<string> tokens = new();
+		public static DynamicArray<IToken> Tokenize (string file) {
+			DynamicArray<IToken> tokens = [];
+			int pt = 0;
 
+			ContextTracker context = new();
 
-			// this could just be a switch statement in a function
+			string charCache = "";
 
+			void checkDefHead (char c) {
+				switch (c) {
+					case '!':
+						throw PlannedFeature("!(modifier)");
 
-			static string DefType (string str) {
-				string type = "UNRECOGNIZED";
-				switch (ContextTracker.general.GetLastItem()) {
-					case ContextTracker.ContextGeneral.UInstructionDef:
-						type = "instruction-def";
+					case '@':
+						context.scope = ContextTracker.ContextScope.propInter;
+						context.general.Push(ContextTracker.ContextGeneral.resourceHead);
 					break;
 
-					case ContextTracker.ContextGeneral.UResourceDef:
-						type = "resource-def";
+					case '#': 
+						context.scope = ContextTracker.ContextScope.propInter;
+						context.general.Push(ContextTracker.ContextGeneral.instructionHead);
 					break;
+
+					case '$':
+						throw PlannedFeature("$");
+					
+					case '~':
+						throw PlannedFeature("~");
 				}
-				return $"{type}:{str}";
 			}
-
-			for (int pt = 0; pt < file.Length; pt++) {
-				ContextTracker.ContextGeneral currentContext = ContextTracker.general.GetLastItem();
+			
+			while (pt < file.Length) {
 				char currentChar = file[pt];
-				switch (ContextTracker.scope) {
+				switch (context.scope) {
 					case ContextTracker.ContextScope.standard:
-						if (!SpecialChars.IsWhitespace(currentChar)) {
-							if (!SpecialChars.IsInitiator(currentChar)) {
-								throw new ArgumentException($"LEXER ERROR: unexpected char \'{currentChar}\'");
-							}
-							//initiatorSwitch.Exec(currentChar);
-							ContextTracker.scope = ContextTracker.ContextScope.property;
-						}
-						
+						checkDefHead(currentChar); 
 					break;
-
-					case ContextTracker.ContextScope.property:
-						if (SpecialChars.IsSpecial(currentChar) && !(currentChar == ':')) {
-							tokens.Push(DefType(iToken));
-							iToken = "";
-							break;
-						}
-						iToken += currentChar;
-					break;
+					
+					
 				}
 			}
+			
 			return tokens;
 		}
 
-		public static string[] Stage2 (string[] initTokens) {
-			string[] working = [];
-			return working;
-		}
+		
 	}
 	
 
@@ -155,9 +182,5 @@ public static class VAS {
 				
 			}
 		}
-	}
-
-	public static Parser.SyntaxTree CreateSyntaxTree (string file) {
-		return new Parser.SyntaxTree(Lexer.Stage2(Lexer.Tokenize(file).ExtractStructArray()));
 	}
 }
