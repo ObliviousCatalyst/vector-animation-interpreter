@@ -99,12 +99,12 @@ public static class VAS {
 
 		public interface IToken {
 			public TokenType type { get; init; }
-			public string? name { get; init; }
+			public string? tag { get; init; }
 		}
 
 		public struct Token <ValueType> : IToken {
 			public TokenType type { get; init; }
-			public string? name { get; init; }
+			public string? tag { get; init; }
 			public ValueType? value { get; init; }
 		}
 
