@@ -48,11 +48,7 @@ public static class VAS {
 		public class ContextTracker {
 			public enum ContextGeneral {
 				topLevel,
-
-				resourceHead,
 				resourceDef,
-
-				instructionHead,
 				instructionDef,
 			}
 
