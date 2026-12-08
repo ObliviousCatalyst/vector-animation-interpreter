@@ -55,6 +55,7 @@ public static class VAS {
 			public enum ContextScope {
 				standard,
 				property,
+				propTag,
 				propInter,
 				
 				nameString,
@@ -73,6 +74,8 @@ public static class VAS {
 		}
 
 		public enum TokenType {
+			undefined,
+
 			defResource,
 			defDraw,
 
@@ -86,11 +89,12 @@ public static class VAS {
 		}
 
 		public enum ResourceDefType {
-
+			placeholder
 		}
 
 		public enum DrawDefType {
-
+			path,
+			reg,
 		}
 
 		public interface IToken {
