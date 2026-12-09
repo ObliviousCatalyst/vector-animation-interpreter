@@ -1,7 +1,7 @@
 import http from "node:http"
 import fs from "node:fs"
 import path from "node:path"
-import { app, BrowserWindow } from "electron"
+import { app, BrowserWindow, ipcMain } from "electron"
 const dirname = import.meta.dirname
 
 const server = http.createServer()
@@ -31,7 +31,7 @@ server.on("request", async (req, res) => {
 	console.log(ext)
 	res.setHeader("Content-type", getMimeType(ext))
 
-	let filepath = path.join(dirname, req.url)
+	let filepath = path.join(dirname, "..", req.url)
 	
 	console.log(filepath)
 	res.write(await fs.promises.readFile(filepath))
@@ -41,6 +41,12 @@ server.on("request", async (req, res) => {
 server.listen(8000)
 
 app.on("ready", () => {
-	const window = new BrowserWindow()
+	const window = new BrowserWindow({
+		webPreferences: {
+			preload: path.join(dirname, "preload.cjs")
+		}
+	})
 	window.loadURL("http://127.0.0.1:8000/test/page.html")
 })
+
+ipcMain.on("kill", () => process.exit())
