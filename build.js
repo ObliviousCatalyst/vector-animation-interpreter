@@ -64,6 +64,6 @@ if (args.values.typescript) {
 	console.log("compiling typescript")
 	await child.execSync("npx tsc", { stdio: "inherit" })
 	copyAssets("./typescript/wasm/", "./build/wasm/")
-	fs.mkdirSync("./build/assets/")
+	if (!fs.existsSync("./build/assets")) fs.mkdirSync("./build/assets/")
 	copyAssets("./typescript/assets/", "./build/assets/")
 }
