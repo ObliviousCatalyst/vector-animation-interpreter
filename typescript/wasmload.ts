@@ -2,7 +2,8 @@ import { dotnet } from "./wasm/dotnet.js"
 import type { VoidAction } from "./typedefs.js";
 
 export interface DotnetExports {
-	VasLexer: VoidAction<string, VoidAction>
+	VasLexer: VoidAction<string, VoidAction>,
+	Test: VoidAction,
 }
 
 const { setModuleImports, getAssemblyExports, getConfig } = await dotnet
@@ -20,7 +21,7 @@ setModuleImports('main.js', {
 
 
 setModuleImports("frontend-utils", {
-	print: console.log
+	print: (str: string) => { console.log(str) }
 })
 
 const config = getConfig();

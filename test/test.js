@@ -17,6 +17,6 @@ let polar = poly.generatePolarPath()
 let path = polar.toPolyPath()
 
 
-anim.drawPoly(path.vertices)
+// anim.drawPoly(path.vertices)
 
 window.expath = path

@@ -4,11 +4,12 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Document</title>
-	<script type="module" src="index.js" async></script>
+	<!-- <script type="module" src="index.js" async></script> -->
 	<script type="module" src="../build/main.js"></script>
+	<script type="module" src="test.js"></script>
 </head>
 <body>
 	<vector-animation id="test-anim" src="example.va" render="canvas2d" retrieve="std-fetch"></vector-animation>
-	<script type="module" src="test.js"></script>
+	<button onclick="window.signal.kill()">kill</button>
 </body>
 </html>
