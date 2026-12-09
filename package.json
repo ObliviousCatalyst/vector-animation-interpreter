@@ -1,7 +1,7 @@
 {
 	"scripts": {
 		"build": "node build.js",
-		"test": "electron elec.js"
+		"test": "electron ./test/elec.js"
 	},
 	"type": "module",
 	"dependencies": {
