@@ -10,13 +10,18 @@ const { setModuleImports, getAssemblyExports, getConfig } = await dotnet
     .withApplicationArgumentsFromQuery()
     .create();
 
-    setModuleImports('main.js', {
-    window: {
-        location: {
-            href: () => globalThis.window.location.href
-        }
-    }
+setModuleImports('main.js', {
+	window: {
+		location: {
+			href: () => globalThis.window.location.href
+		}
+	}
 });
+
+
+setModuleImports("frontend-utils", {
+	print: console.log
+})
 
 const config = getConfig();
 const exports = await getAssemblyExports(config.mainAssemblyName!);
