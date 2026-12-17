@@ -118,6 +118,7 @@ public static class VAS {
 			int filePointer = 0;
 			string tagCache = "";
 			string stringCache = "";
+			int iterations = 0;
 
 			void clearCaches () {
 				tagCache = "";
@@ -162,6 +163,7 @@ public static class VAS {
 						context.general.Pop();
 					break;
 				}
+				filePointer++;
 			}
 
 			void prepareHeadTag () {
@@ -179,7 +181,7 @@ public static class VAS {
 						filePointer++;
 						while (getCurrentChar() != '\"') {
 							stringCache += getCurrentChar();
-							filePointer++;
+							// filePointer++;
 						}
 					break;
 
@@ -216,6 +218,7 @@ public static class VAS {
 			}
 			
 			void mainSwitch () {
+				Utils.DebugPrint(filePointer);
 				switch (context.scope) {
 					case ContextTracker.ContextScope.standard:
 						checkDefHead(); 
@@ -229,9 +232,10 @@ public static class VAS {
 						prepareDefHead();
 					break;
 				}
+				iterations++;
 			}
 					
-			while (filePointer < file.Length) mainSwitch();
+			while (filePointer < file.Length && iterations < (file.Length * 1.2f)) mainSwitch();
 			
 			return tokens;
 		}
