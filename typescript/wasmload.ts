@@ -1,9 +1,9 @@
 import { dotnet } from "./wasm/dotnet.js"
-import type { VoidAction } from "./typedefs.js";
+import type { AsyncVoid, VoidAction } from "./typedefs.js";
 
 export interface DotnetExports {
 	VasLexer: VoidAction<string, VoidAction>,
-	Test: VoidAction,
+	Test: AsyncVoid,
 }
 
 const { setModuleImports, getAssemblyExports, getConfig } = await dotnet

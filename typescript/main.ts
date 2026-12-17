@@ -16,6 +16,6 @@ customElements.define("vector-animation", VectorAnimation)
 // document.head.appendChild(stylesheet)
 // console.log("t5")
 
-dotnetStatic.Test()
+await dotnetStatic.Test()
 
 console.log("ran test")
