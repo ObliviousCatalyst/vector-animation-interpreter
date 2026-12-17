@@ -5,6 +5,7 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<RunAOTCompilation>true</RunAOTCompilation>
+		<OptimizationPreference>speed</OptimizationPreference>
 		<ImplicitUsings>disable</ImplicitUsings>
 
 		<RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
