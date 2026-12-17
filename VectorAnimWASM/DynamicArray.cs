@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Diagnostics;
+using System.Linq;
 
 namespace VectorAnimation;
 
@@ -105,6 +107,23 @@ public class DynamicArray <MainType> : IEnumerable<MainType> {
 			}
 		}
 		return arr;
+	}
+
+	public override string ToString () {
+		string str = "[\n";
+		foreach (MainType? item in this) {
+			string temp = item?.ToString() ?? "null";
+			string wip = "";
+			string[] segments = temp.Split('\n');
+			foreach (string segment in segments) {
+				wip += '\t';
+				wip += segment;
+				wip += ",\n";
+			}
+			str += wip;
+		}
+		str += ']';
+		return str;
 	}
 
 	#pragma warning disable CS8616 // Nullability of reference types in return type doesn't match implemented member.
