@@ -17,13 +17,7 @@ let args = parseArgs({
 	}
 })
 
-// if (args.values.stage) {
-// 	args.values.dotnet = true
-// }
-
 Object.freeze(args)
-
-// const deadFunc = new Function("")
 
 function copyAssets (srcPath, binPath) {
 	for (let filename of fs.readdirSync(srcPath)) {
@@ -52,7 +46,6 @@ if (args.values.dotnet) {
 		child.execSync("dotnet restore VectorAnimWASM", { stdio: "inherit" })
 		child.execSync("dotnet workload restore --project ./VectorAnimWASM/VectorAnimWASM.csproj", { stdio: "inherit" })
 	}
-	// child.execSync("dotnet clean VectorAnimWASM")
 	child.execSync("dotnet publish VectorAnimWASM", { stdio: "inherit" })
 }
 
