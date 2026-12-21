@@ -126,7 +126,7 @@ const debugHost = child.spawn("dotnet", [
 ])
 
 debugHost.stdout.on("data", (chunk) => {
-	const output = data.toString();
+	const output = chunk.toString();
 	console.log(`[DebugHost]: ${output.trim()}`);
 
 	const match = output.match(/Now listening on: (http:\/\/[^\s]+)/);
@@ -171,7 +171,12 @@ server.on("request", async (req, res) => {
 		return;
 	}
 
-	res.write(await fs.promises.readFile(filepath))
+	if (fs.existsSync(filepath)) {
+		res.write(await fs.promises.readFile(filepath))
+	}
+	else {
+		res.writeHead(404)
+	}
 	res.end()
 })
 
