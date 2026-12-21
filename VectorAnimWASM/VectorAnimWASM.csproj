@@ -14,5 +14,8 @@
 		<StaticWebAssetFingerprintPattern />
 		<OverrideHtmlAssetPlaceholders>false</OverrideHtmlAssetPlaceholders>
 		<WasmEmitTypeScriptDefinitions>true</WasmEmitTypeScriptDefinitions>
+		
+		<WasmDebugLevel>1</WasmDebugLevel>
+		<MonoRuntimeDebuggerEnabled>true</MonoRuntimeDebuggerEnabled>
 	</PropertyGroup>
 </Project>
