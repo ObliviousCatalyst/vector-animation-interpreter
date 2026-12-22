@@ -111,10 +111,7 @@ const mimeTypes = Object.freeze({
 })
 
 function getMimeType (ext) {
-	let type = mimeTypes[ext] ?? "application/octet-stream"
-	console.log(type)
-	console.log(type)
-	return type
+	return mimeTypes[ext] ?? "application/octet-stream"
 }
 
 let debugTarget = null
