@@ -5,8 +5,6 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<RunAOTCompilation>true</RunAOTCompilation>
-		<OptimizationPreference>speed</OptimizationPreference>
-		<ImplicitUsings>disable</ImplicitUsings>
 
 		<RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -14,8 +12,31 @@
 		<StaticWebAssetFingerprintPattern />
 		<OverrideHtmlAssetPlaceholders>false</OverrideHtmlAssetPlaceholders>
 		<WasmEmitTypeScriptDefinitions>true</WasmEmitTypeScriptDefinitions>
-		
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
 		<WasmDebugLevel>1</WasmDebugLevel>
 		<MonoRuntimeDebuggerEnabled>true</MonoRuntimeDebuggerEnabled>
+		<DebuggerSupport>true</DebuggerSupport>
+		<BlazorEnableDebugging>true</BlazorEnableDebugging>
+		<DebugType>portable</DebugType>
+		<DebugSymbols>true</DebugSymbols>
+		<CopyOutputSymbolsToPublishDirectory>true</CopyOutputSymbolsToPublishDirectory>
+		<WasmEmitSymbolMap>true</WasmEmitSymbolMap>
+  		<WasmNativeStrip>false</WasmNativeStrip>
+		<PublishTrimmed>false</PublishTrimmed>
 	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration))' == 'Release'">
+		<OptimizationPreference>speed</OptimizationPreference>
+		<ImplicitUsings>disable</ImplicitUsings>
+	</PropertyGroup>
+	
+	<ItemGroup>
+		<!-- <FrameworkReference Include="Microsoft.AspNetCore.App" /> -->
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
+	</ItemGroup>
 </Project>
