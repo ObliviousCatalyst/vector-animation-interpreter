@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Diagnostics;
-using System.Linq;
 
 namespace VectorAnimation;
 
@@ -43,14 +41,23 @@ public class DynamicArray <MainType> : IEnumerable<MainType> {
 		}
 	}
 
+	/// <summary>
+	/// extend the array
+	/// </summary>
 	public void Extend (int newLength) {
 		Array.Resize(ref internalArray, newLength);
 	}
 
+	/// <summary>
+	/// extend the array
+	/// </summary>
 	public void Extend () {
 		Extend(internalArray.Length + 1);
 	}
 
+	/// <summary>
+	/// get the next open index
+	/// </summary>
 	public int GetLastOpenIndex () {
 		int ix = 0;
 		for (int pt = 0; pt < internalArray.Length; pt++) {
@@ -61,14 +68,23 @@ public class DynamicArray <MainType> : IEnumerable<MainType> {
 		return ix;
 	}
 
+	/// <summary>
+	/// get the index of the last item of the array
+	/// </summary>
 	public int GetLastFilledIndex () {
 		return GetLastOpenIndex() - 1;
 	}
 
+	/// <summary>
+	/// get the last item from the array
+	/// </summary>
 	public MainType? GetLastItem () {
 		return this[GetLastFilledIndex()];
 	}
 
+	/// <summary>
+	/// push an item to the array
+	/// </summary>
 	public void Push (MainType? item) {
 		int last = GetLastOpenIndex();
 		if (last == internalArray.Length) {
@@ -78,12 +94,15 @@ public class DynamicArray <MainType> : IEnumerable<MainType> {
 	}
 	
 	/// <summary>
-	/// an Alias for the Push method
+	/// an Alias for the Push method,
 	/// it's only here so that the class can implement IEnumerable
+	/// see: <see cref="Push"/>
 	/// </summary>
-	/// <seealso cref="Push"/>
 	public void Add (MainType? item) => Push(item);
 
+	/// <summary>
+	/// remove and return last item form the array
+	/// </summary>
 	public MainType? Pop () {
 		if (length < 1) {
 			return default;
@@ -101,6 +120,9 @@ public class DynamicArray <MainType> : IEnumerable<MainType> {
 		return (MainType?[]) internalArray.Clone();
 	}
 
+	/// <summary>
+	/// returns a copy of the internal array with all null values removed
+	/// </summary>
 	public MainType[] ToNonNullArray () {
 		MainType[] arr = [];
 		Array.Resize(ref arr, internalArray.Length);
