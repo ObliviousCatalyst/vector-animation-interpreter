@@ -9,7 +9,6 @@ public static partial class JSInterop {
 	public static async Task Test () {
 		JSPrint("hello from C#");
 		Console.WriteLine("this also works");
-		Utils.debugMode = true;
 		Utils.DebugPrint("why are you buying clothes at the soup store!?","fuck you!");
 		await Task.Yield();
 		var t = VAS.Lexer.Tokenize(
