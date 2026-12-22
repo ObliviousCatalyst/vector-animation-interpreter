@@ -48,8 +48,8 @@ public static class VAS {
 		public class ContextTracker {
 			public enum ContextGeneral {
 				topLevel,
-				resourceDef,
-				instructionDef,
+				attributeDef,
+				childDef,
 			}
 
 			public enum ContextScope {
@@ -76,8 +76,8 @@ public static class VAS {
 		public enum TokenType {
 			undefined,
 
-			defResource,
-			defDraw,
+			defAttribute,
+			defChild,
 
 			value,
 
@@ -142,12 +142,12 @@ public static class VAS {
 
 					case '@':
 						context.scope = ContextTracker.ContextScope.propTag;
-						context.general.Push(ContextTracker.ContextGeneral.resourceDef);
+						context.general.Push(ContextTracker.ContextGeneral.attributeDef);
 					break;
 
 					case '#': 
 						context.scope = ContextTracker.ContextScope.propTag;
-						context.general.Push(ContextTracker.ContextGeneral.instructionDef);
+						context.general.Push(ContextTracker.ContextGeneral.childDef);
 					break;
 
 					case '$':
@@ -205,8 +205,8 @@ public static class VAS {
 
 			void writeDefHead () {
 				TokenType tType = context.general.GetLastItem() switch {
-					ContextTracker.ContextGeneral.resourceDef => TokenType.defResource,
-					ContextTracker.ContextGeneral.instructionDef => TokenType.defDraw,
+					ContextTracker.ContextGeneral.attributeDef => TokenType.defAttribute,
+					ContextTracker.ContextGeneral.childDef => TokenType.defChild,
 					_ => TokenType.undefined,
 				};
 				tokens.Push(new Token<string> {
