@@ -126,6 +126,9 @@ public static class VAS {
 			}
 
 			char getCurrentChar () {
+				if (filePointer >= file.Length) {
+					return '\0';
+				}
 				return file[filePointer];
 			}
 
@@ -181,7 +184,7 @@ public static class VAS {
 						filePointer++;
 						while (getCurrentChar() != '\"') {
 							stringCache += getCurrentChar();
-							// filePointer++;
+							filePointer++;
 						}
 					break;
 
