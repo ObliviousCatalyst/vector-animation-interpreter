@@ -102,7 +102,7 @@ public static class VAS {
 			public string? tag { get; init; }
 		}
 
-		public struct Token <ValueType> : IToken {
+		public readonly struct Token <ValueType> : IToken {
 			public TokenType type { get; init; }
 			public string? tag { get; init; }
 			public ValueType? value { get; init; }
@@ -256,7 +256,7 @@ public static class VAS {
 
 	public static class Parser {
 		public class SyntaxTreeModule {
-			public DynamicArray<SyntaxTreeModule> modules = new();
+			public DynamicArray<SyntaxTreeModule> modules = [];
 
 			public SyntaxTreeModule? this[int index] {
 				get {
