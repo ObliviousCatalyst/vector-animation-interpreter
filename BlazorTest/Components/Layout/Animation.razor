@@ -1,0 +1,17 @@
+@using VectorAnimation
+
+<p>@str</p>
+<p>@Console.Out</p>
+
+@code {
+
+	string str = VAS.Lexer.Tokenize(
+		"""
+			#path "path1" {
+
+			}
+		"""
+	).ToString();
+	
+	@* string str = "animation WAO"; *@
+}
