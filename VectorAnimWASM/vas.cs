@@ -120,12 +120,15 @@ public static class VAS {
 			string stringCache = "";
 			int iterations = 0;
 
+			Utils.DebugPrint(file);
+
 			void clearCaches () {
 				tagCache = "";
 				stringCache = "";
 			}
 
 			char getCurrentChar () {
+				Utils.DebugPrint("fp-fl", filePointer, file.Length);
 				if (filePointer >= file.Length) {
 					return '\0';
 				}
@@ -221,7 +224,7 @@ public static class VAS {
 			}
 			
 			void mainSwitch () {
-				Utils.DebugPrint(filePointer);
+				// Utils.DebugPrint(filePointer);
 				switch (context.scope) {
 					case ContextTracker.ContextScope.standard:
 						checkDefHead(); 
@@ -236,6 +239,10 @@ public static class VAS {
 					break;
 				}
 				iterations++;
+				Utils.DebugPrint("iter", iterations);
+				Utils.DebugPrint("fp", filePointer);
+				Utils.DebugPrint("ctx", context.scope);
+				Utils.DebugPrint("char", getCurrentChar());
 			}
 					
 			while (filePointer < file.Length && iterations < (file.Length * 1.2f)) mainSwitch();
