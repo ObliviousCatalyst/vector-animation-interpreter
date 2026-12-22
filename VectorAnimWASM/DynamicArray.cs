@@ -85,7 +85,10 @@ public class DynamicArray <MainType> : IEnumerable<MainType> {
 	public void Add (MainType? item) => Push(item);
 
 	public MainType? Pop () {
-		int last = GetLastOpenIndex();
+		if (length < 1) {
+			return default;
+		}
+		int last = GetLastFilledIndex();
 		MainType? temp = internalArray[last];
 		internalArray[last] = default;
 		return temp;
