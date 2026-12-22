@@ -2,7 +2,8 @@
 	"main": "./test/elec.js",
 	"scripts": {
 		"build": "node build.js",
-		"test": "electron ./test/elec.js"
+		"test-rel": "electron ./test/elec.js",
+		"test-dev": "dotnet run --project BlazorTest"
 	},
 	"type": "module",
 	"dependencies": {
