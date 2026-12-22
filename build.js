@@ -3,21 +3,21 @@ import child from "node:child_process"
 import path from "node:path"
 import { parseArgs } from "node:util"
 
-let args = parseArgs({
+const args = Object.freeze(parseArgs({
 	args: process.argv.slice(2),
 	allowNegative: true,
 	tokens: true,
 	options: {
-		dotnet      : { type: "boolean", default: false, short: 'd', multiple: false },
-		typescript  : { type: "boolean", default: false, short: 't', multiple: false },
-		postPackage : { type: "boolean", default: false, short: 'p', multiple: false },
-		stage       : { type: "boolean", default: false, short: 's', multiple: false },
-		clean       : { type: "boolean", default: false, short: 'c', multiple: false },
-		restore     : { type: "boolean", default: false, short: 'r', multiple: false },
+		clean      : { type: "boolean", default: false, short: 'c', multiple: false },
+		restore    : { type: "boolean", default: false, short: 'r', multiple: false },
+		dotnet     : { type: "boolean", default: false, short: 'd', multiple: false },
+		stage      : { type: "boolean", default: false, short: 's', multiple: false },
+		typescript : { type: "boolean", default: false, short: 't', multiple: false },
+		publish    : { type: "boolean", default: false, short: 'p', multiple: false },
 	}
-})
+}))
 
-Object.freeze(args)
+const dotnetCommand = args.values.publish ? "publish" : "build"
 
 function copyAssets (srcPath, binPath) {
 	for (let filename of fs.readdirSync(srcPath)) {
@@ -46,17 +46,21 @@ if (args.values.dotnet) {
 		child.execSync("dotnet restore VectorAnimWASM", { stdio: "inherit" })
 		child.execSync("dotnet workload restore --project ./VectorAnimWASM/VectorAnimWASM.csproj", { stdio: "inherit" })
 	}
-	child.execSync("dotnet publish VectorAnimWASM", { stdio: "inherit" })
+	child.execSync(`dotnet ${dotnetCommand} VectorAnimWASM`, { stdio: "inherit" })
 }
 
 if (args.values.stage) {
 	console.log("staging dotnet assets")
-	let pathname = "./VectorAnimWASM/bin/Release/net11.0/publish/wwwroot/_framework/"
+	const pathname = 
+	args.values.publish 
+	? "./VectorAnimWASM/bin/Release/net11.0/publish/wwwroot/_framework/" 
+	: "./VectorAnimWASM/bin/Debug/net11.0/wwwroot/_framework"
+
 	let dir = fs.readdirSync(pathname)
 	if (args.values.clean) clearDir("./typescript/wasm")
 	safeMkdir("./typescript/wasm/")
 	for (let filename of dir) {
-		fs.copyFile(pathname + filename, `./typescript/wasm/${filename}`, () => console.log(`copied: ${filename}`))
+		fs.copyFile(path.join(pathname, filename), `./typescript/wasm/${filename}`, () => console.log(`copied: ${filename}`))
 	}
 	let frameworkPath = "./VectorAnimWASM/wwwroot/_framework/"
 	let dir2 = fs.readdirSync(frameworkPath)
